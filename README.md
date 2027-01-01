@@ -1,4 +1,3 @@
-
 # Graph Drawing and Layout Quality Analysis of Dependency Networks
 
 An AST-based static analysis pipeline in Python that extracts module-level internal dependencies from Python codebases, builds directed dependency graphs with NetworkX, and compares three graph-drawing layouts (**Spring**, **Circular**, and **Kamada-Kawai**) using geometric readability metrics and interactive Plotly visualizations.
@@ -38,7 +37,7 @@ Zero syntax errors were encountered across all analyzed files.
 
 ## Results
 
-Full metrics are saved in `outputs/metrics_summary.csv`. For `spring`, values are the mean across 5 seeds (`42–46`).
+Full metrics are saved in `outputs/metrics_summary.csv`. For `spring`, values are the mean across 5 seeds (`42–46`). The interactive `spring` plots show the seed `42` layout, while the metrics in their titles are the 5-seed means.
 
 | Project | Layout | Edge Crossings ↓ | Edge-Length Mean | Edge-Length Var ↓ | Edge-Length CV ↓ | Min Angular Res. (°) ↑ | Mean Min Angular Res. (°) ↑ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -59,9 +58,9 @@ Full metrics are saved in `outputs/metrics_summary.csv`. For `spring`, values ar
 | `rich` | `kamada_kawai` | 7262.0 | 0.1599 | **0.0031** | **0.3480** | 0.03 | 8.94 |
 
 ### Key Findings
-- **Edge Crossings:** `spring` produces the fewest crossings on every codebase, with `kamada_kawai` close behind (within 2%–8%). `circular` degrades rapidly with graph size and density, generating 3x–5x more crossings on `click`, `flask`, and `rich`.
+- **Edge Crossings:** `spring` produces the fewest crossings on every codebase, with `kamada_kawai` close behind (within 2%–8%). `circular` degrades rapidly with graph size and density, generating roughly 3x–5x more crossings than `spring` on `click`, `flask`, and `rich`.
 - **Edge-Length Uniformity:** `kamada_kawai` achieves the lowest edge-length CV across all four real-world codebases (e.g., `0.3480` vs. `0.5015` for `spring` and `0.5419` for `circular` on `rich`), consistent with its stress-minimization objective.
-- **Angular Resolution:** `circular` maintains the highest minimum and mean-minimum angular resolution on all four real codebases, matching the exact geometric bound of $180^\circ / n$ for $n$ vertices on a circle. Between the two force-directed methods, `kamada_kawai` outperforms `spring` on angular resolution across every real codebase.
+- **Angular Resolution:** `circular` maintains the highest minimum and mean-minimum angular resolution on all four real codebases, with its global minimum matching the geometric bound of $180^\circ / n$ for $n$ vertices evenly spaced on a circle. Between the two force-directed methods, `kamada_kawai` outperforms `spring` on angular resolution across every real codebase.
 
 ### Visual Samples
 
@@ -74,7 +73,7 @@ Full metrics are saved in `outputs/metrics_summary.csv`. For `spring`, values ar
 ## Project Structure
 
 ```text
-graph-layout-analysis/
+dependency-graph-layout-analysis/
 ├── assets/                 # Static PNG exports for documentation
 ├── outputs/
 │   └── metrics_summary.csv # Aggregated layout metrics
@@ -99,13 +98,23 @@ graph-layout-analysis/
    source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
-2. Clone the target repositories into `data/`:
+2. Fetch the target repositories into `data/` at the exact commits listed above:
    ```bash
-   git clone --depth 1 [https://github.com/pallets/itsdangerous.git](https://github.com/pallets/itsdangerous.git) data/itsdangerous
-   git clone --depth 1 [https://github.com/pallets/click.git](https://github.com/pallets/click.git) data/click
-   git clone --depth 1 [https://github.com/pallets/flask.git](https://github.com/pallets/flask.git) data/flask
-   git clone --depth 1 --filter=blob:none --sparse [https://github.com/Textualize/rich.git](https://github.com/Textualize/rich.git) data/rich
-   git -C data/rich sparse-checkout set rich
+   git init data/itsdangerous
+   git -C data/itsdangerous fetch --depth 1 https://github.com/pallets/itsdangerous.git 672971d66a2ef9f85151e53283113f33d642dabd
+   git -C data/itsdangerous checkout FETCH_HEAD
+
+   git init data/click
+   git -C data/click fetch --depth 1 https://github.com/pallets/click.git fb0a8e1a6283e5267478120a6cc0a01909fff3b0
+   git -C data/click checkout FETCH_HEAD
+
+   git init data/flask
+   git -C data/flask fetch --depth 1 https://github.com/pallets/flask.git 49943b5a94413a530761350f04e896f76e8d620e
+   git -C data/flask checkout FETCH_HEAD
+
+   git init data/rich
+   git -C data/rich fetch --depth 1 https://github.com/Textualize/rich.git 7d1483398facc2a90e7dd247cf5a355980fb2d97
+   git -C data/rich checkout FETCH_HEAD
    ```
 3. Run unit tests:
    ```bash
@@ -119,5 +128,5 @@ graph-layout-analysis/
 ## Limitations
 - **Static AST Scope:** Dynamic imports (e.g., `importlib.import_module`) are not captured; imports inside functions or `if TYPE_CHECKING:` blocks are included because `ast.walk` traverses the full syntax tree.
 - **Undirected Layout Geometry:** Edge crossings, edge-length statistics, and angular resolution are computed on the undirected projection of the dependency graph so bidirectional imports are not double-counted as overlapping segments.
-
-
+- **Edge Direction in Plots:** Edges are drawn without arrowheads; the direction of each dependency is reflected only in the `in_degree` / `out_degree` values.
+- **Reproducibility:** Dependency versions are not pinned, so the last decimal of some metrics may differ slightly between library versions.
