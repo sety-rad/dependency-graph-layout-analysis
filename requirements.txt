@@ -1,0 +1,6 @@
+networkx
+plotly
+pandas
+numpy
+scipy
+pytest

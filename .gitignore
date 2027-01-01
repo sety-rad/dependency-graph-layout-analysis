@@ -1,0 +1,8 @@
+data/*
+!data/tiny_sample/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/*.html
+

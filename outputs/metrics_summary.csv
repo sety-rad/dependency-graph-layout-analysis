@@ -1,0 +1,16 @@
+project,layout,total_nodes,lcc_nodes,directed_edges,undirected_edges,edge_crossings,edge_length_mean,edge_length_var,edge_length_cv,min_angular_res_deg,mean_min_angular_res_deg
+tiny_sample,spring,5,5,8,7,0.0,0.4983,0.0021,0.0912,49.826,52.674
+tiny_sample,circular,5,5,8,7,3.0,0.8363,0.0357,0.226,36.0,43.2
+tiny_sample,kamada_kawai,5,5,8,7,1.0,0.493,0.0096,0.199,34.07,38.64
+itsdangerous,spring,8,8,21,21,19.8,0.3062,0.0098,0.3213,4.972,13.964
+itsdangerous,circular,8,8,21,21,36.0,0.7182,0.0556,0.3284,22.5,22.5
+itsdangerous,kamada_kawai,8,8,21,21,21.0,0.3763,0.0115,0.2852,12.78,19.73
+click,spring,17,17,57,50,62.2,0.2251,0.0057,0.3325,1.968,15.596
+click,circular,17,17,57,50,310.0,0.6835,0.075,0.4006,10.59,20.47
+click,kamada_kawai,17,17,57,50,67.0,0.2585,0.0052,0.2796,2.61,17.96
+flask,spring,24,24,95,79,224.6,0.2136,0.0069,0.3885,0.566,12.606
+flask,circular,24,24,95,79,721.0,0.629,0.0844,0.4619,7.5,33.59
+flask,kamada_kawai,24,24,95,79,239.0,0.2572,0.006,0.3024,0.91,16.21
+rich,spring,100,100,419,387,7111.0,0.1131,0.0032,0.5015,0.008,6.994
+rich,circular,100,100,419,387,20551.0,0.5612,0.0925,0.5419,1.8,11.05
+rich,kamada_kawai,100,100,419,387,7262.0,0.1599,0.0031,0.348,0.03,8.94
