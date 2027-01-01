@@ -89,7 +89,7 @@ graph-layout-analysis/
 ├── main.py                 # End-to-end benchmark runner
 ├── pytest.ini
 └── requirements.txt
-
+```
 
 ## Setup and Reproduction
 
